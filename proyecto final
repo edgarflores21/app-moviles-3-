@@ -1,0 +1,80 @@
+
+func areaCuadrado(lado: Double) -> Double {
+    return lado * lado
+}
+
+func areaRectangulo(base: Double, altura: Double) -> Double {
+    return base * altura
+}
+
+func areaTriangulo(base: Double, altura: Double) -> Double {
+    return (base * altura) / 2
+}
+
+func areaCirculo(radio: Double) -> Double {
+    return Double.pi * pow(radio, 2)
+}
+
+
+func mostrarMenu() -> Int? {
+    print("""
+    --- Cálculo de Áreas ---
+    1. Área del Cuadrado
+    2. Área del Rectángulo
+    3. Área del Triángulo
+    4. Área del Círculo
+    5. Salir
+    Ingrese una opción:
+    """, terminator: " ")
+
+    if let opcionStr = readLine(), let opcion = Int(opcionStr), opcion >= 1, opcion <= 5 {
+        return opcion
+    } else {
+        print("Opción inválida.\n")
+        return nil
+    }
+}
+
+func main() {
+    var salir = false
+
+    while !salir {
+        if let opcion = mostrarMenu() {
+            switch opcion {
+            case 1:
+                print("Ingrese el lado del cuadrado:")
+                if let ladoStr = readLine(), let lado = Double(ladoStr) {
+                    print("Área del cuadrado: \(areaCuadrado(lado: lado))\n")
+                }
+            case 2:
+                print("Ingrese la base del rectángulo:")
+                if let baseStr = readLine(), let base = Double(baseStr) {
+                    print("Ingrese la altura del rectángulo:")
+                    if let alturaStr = readLine(), let altura = Double(alturaStr) {
+                        print("Área del rectángulo: \(areaRectangulo(base: base, altura: altura))\n")
+                    }
+                }
+            case 3:
+                print("Ingrese la base del triángulo:")
+                if let baseStr = readLine(), let base = Double(baseStr) {
+                    print("Ingrese la altura del triángulo:")
+                    if let alturaStr = readLine(), let altura = Double(alturaStr) {
+                        print("Área del triángulo: \(areaTriangulo(base: base, altura: altura))\n")
+                    }
+                }
+            case 4:
+                print("Ingrese el radio del círculo:")
+                if let radioStr = readLine(), let radio = Double(radioStr) {
+                    print("Área del círculo: \(areaCirculo(radio: radio))\n")
+                }
+            case 5:
+                print("Saliendo... ¡Hasta luego!")
+                salir = true
+            default:
+                break
+            }
+        }
+    }
+}
+
+main()
